@@ -212,7 +212,7 @@ const gs = {
 
 export default function PratoCheio() {
   // ⬇️ TROQUE AQUI a senha que você vai entregar ao cliente após a compra na Hotmart.
-  const SENHA_ACESSO = "pratocheio2025";
+  const SENHA_ACESSO = "PC-cozinha-7392";
 
   const [liberado, setLiberado] = useState(false);
   const [senhaDigitada, setSenhaDigitada] = useState("");
