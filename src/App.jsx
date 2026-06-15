@@ -19,6 +19,10 @@ const REC = {
     { nome: "Panqueca de banana", det: "Sem farinha, 2 ingredientes", custo: 1, tags: ["semgluten","vegetariano"], ing: { hortifruti: ["banana"], outros: ["ovos"] } },
     { nome: "Iogurte com granola e fruta", det: "Fresco e nutritivo", custo: 2, tags: ["vegetariano"], ing: { laticinios: ["iogurte natural"], mercearia: ["granola"], hortifruti: ["maçã"] } },
     { nome: "Crepioca", det: "Tapioca + ovo, proteica", custo: 1, tags: ["semgluten","vegetariano","diabetico"], ing: { mercearia: ["goma de tapioca"], outros: ["ovos"] } },
+    { nome: "Tapioca com banana e canela", det: "Vegana e sem glúten", custo: 1, tags: ["semgluten","semlactose","vegano","vegetariano"], ing: { mercearia: ["goma de tapioca","canela"], hortifruti: ["banana"] } },
+    { nome: "Pão com pasta de amendoim e banana", det: "Vegano e energético", custo: 1, tags: ["semlactose","vegano","vegetariano"], ing: { padaria: ["pão francês"], mercearia: ["pasta de amendoim"], hortifruti: ["banana"] } },
+    { nome: "Mingau de aveia com água e frutas", det: "Vegano e quentinho", custo: 1, tags: ["semlactose","vegano","vegetariano"], ing: { mercearia: ["aveia"], hortifruti: ["banana","maçã"] } },
+    { nome: "Vitamina de banana com aveia e água", det: "Vegana, sem leite", custo: 1, tags: ["semlactose","vegano","vegetariano"], ing: { hortifruti: ["banana"], mercearia: ["aveia"] } },
   ],
   lanche: [
     { nome: "Banana com canela", det: "Doce natural", custo: 1, tags: ["semgluten","semlactose","vegano","vegetariano","diabetico"], ing: { hortifruti: ["banana"], mercearia: ["canela"] } },
@@ -40,6 +44,9 @@ const REC = {
     { nome: "Feijoada light com arroz", det: "Sabor de domingo", custo: 2, tags: ["semgluten","semlactose"], ing: { mercearia: ["feijão preto","arroz"], carnes: ["linguiça"] } },
     { nome: "Omelete recheado com salada", det: "Rápido e leve", custo: 1, tags: ["semgluten","vegetariano","diabetico"], ing: { outros: ["ovos"], hortifruti: ["tomate","cebola"], laticinios: ["queijo"] } },
     { nome: "Arroz, lentilha e legumes refogados", det: "Vegano completo", custo: 1, tags: ["semgluten","semlactose","vegano","vegetariano","diabetico"], ing: { mercearia: ["arroz","lentilha"], hortifruti: ["abobrinha","cenoura"] } },
+    { nome: "Arroz, feijão e legumes refogados", det: "Vegano e econômico", custo: 1, tags: ["semgluten","semlactose","vegano","vegetariano","diabetico"], ing: { mercearia: ["arroz","feijão"], hortifruti: ["abobrinha","cenoura","couve"] } },
+    { nome: "Estrogonofe de grão-de-bico", det: "Vegano e cremoso", custo: 2, tags: ["semgluten","semlactose","vegano","vegetariano"], ing: { mercearia: ["grão-de-bico","arroz","molho de tomate"], hortifruti: ["champignon"] } },
+    { nome: "Macarrão ao alho e óleo com brócolis", det: "Vegano e rápido", custo: 1, tags: ["semlactose","vegano","vegetariano"], ing: { mercearia: ["macarrão"], hortifruti: ["brócolis","alho"] } },
     { nome: "Strogonoff de frango com arroz", det: "Cremoso e gostoso", custo: 2, tags: ["semgluten"], ing: { carnes: ["peito de frango"], laticinios: ["creme de leite"], mercearia: ["arroz","molho de tomate"] } },
     { nome: "Peixe assado com purê e legumes", det: "Leve e nutritivo", custo: 3, tags: ["semgluten","semlactose","diabetico"], ing: { carnes: ["filé de tilápia"], hortifruti: ["batata","brócolis"] } },
     { nome: "Bife acebolado, arroz e feijão", det: "Almoço reforçado", custo: 2, tags: ["semgluten","semlactose","diabetico"], ing: { carnes: ["bife"], hortifruti: ["cebola"], mercearia: ["arroz","feijão"] } },
@@ -56,6 +63,8 @@ const REC = {
     { nome: "Panqueca de carne", det: "Rende bem", custo: 2, tags: [], ing: { mercearia: ["farinha de trigo","molho de tomate"], carnes: ["carne moída"], laticinios: ["leite"], outros: ["ovos"] } },
     { nome: "Salada com ovo e grão-de-bico", det: "Leve e nutritiva", custo: 1, tags: ["semgluten","semlactose","vegetariano","diabetico"], ing: { hortifruti: ["alface","tomate","pepino"], outros: ["ovos"], mercearia: ["grão-de-bico"] } },
     { nome: "Creme de abóbora", det: "Cremoso sem leite", custo: 1, tags: ["semgluten","semlactose","vegano","vegetariano","diabetico"], ing: { hortifruti: ["abóbora","cebola"] } },
+    { nome: "Sopa de legumes com grão-de-bico", det: "Vegana e nutritiva", custo: 1, tags: ["semgluten","semlactose","vegano","vegetariano","diabetico"], ing: { hortifruti: ["batata","cenoura","chuchu"], mercearia: ["grão-de-bico"] } },
+    { nome: "Wrap vegano de legumes", det: "Prático e sem origem animal", custo: 1, tags: ["semlactose","vegano","vegetariano"], ing: { padaria: ["tortilha"], hortifruti: ["alface","tomate","cenoura"], mercearia: ["grão-de-bico"] } },
     { nome: "Sanduíche quente com salada", det: "Fácil pra noite", custo: 1, tags: ["vegetariano"], ing: { padaria: ["pão"], laticinios: ["queijo"], hortifruti: ["tomate"] } },
   ],
 };
@@ -108,13 +117,16 @@ const DICAS = [
 ];
 
 function filtrarReceitas(lista, restricoes, objetivo) {
+  // Filtra respeitando TODAS as restrições. Isso é inviolável.
   let filtradas = lista.filter(r => restricoes.every(rest => r.tags.includes(rest)));
   if (objetivo === "economizar" || objetivo === "emagrecer") filtradas = [...filtradas].sort((a, b) => a.custo - b.custo);
-  if (filtradas.length === 0) filtradas = lista;
+  // IMPORTANTE: se não houver receita compatível, NÃO devolvemos a lista inteira
+  // (isso quebraria a restrição, ex: sugerir ovo para vegano). Retornamos o que houver.
   return filtradas;
 }
 
 function pick(arr, usados) {
+  if (!arr || arr.length === 0) return null; // sem receita compatível
   const livres = arr.filter(r => !usados.has(r.nome));
   const pool = livres.length ? livres : arr;
   const escolhido = pool[Math.floor(Math.random() * pool.length)];
@@ -129,7 +141,9 @@ function gerarCardapio(form) {
     for (const meal of ["cafe","lanche","almoco","jantar"]) {
       const opcoes = filtrarReceitas(REC[meal], form.restricoes, form.objetivo);
       const r = pick(opcoes, usados[meal]);
-      d[meal] = { nome: r.nome, detalhe: r.det, ing: r.ing };
+      d[meal] = r
+        ? { nome: r.nome, detalhe: r.det, ing: r.ing }
+        : { nome: "Sem opção para esta combinação", detalhe: "Tente remover uma restrição", ing: {} };
     }
     return d;
   });
